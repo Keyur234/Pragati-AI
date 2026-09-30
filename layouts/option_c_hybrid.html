@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pragati AI - Option C: Hybrid Layout</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .gov-tricolor-bar {
+      background: linear-gradient(90deg, #FF9933 0%, #FFFFFF 50%, #138808 100%);
+      height: 3px;
+      width: 100%;
+    }
+    .side-panel-item:hover {
+      background: rgba(59, 130, 246, 0.05);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+  <div class="min-h-screen flex flex-col">
+    <!-- Gov Tricolor Bar -->
+    <div class="gov-tricolor-bar"></div>
+
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+      <div class="px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Brand -->
+          <a href="#" class="flex items-center gap-3.5 group">
+            <div class="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center text-white shadow-sm border border-slate-700 group-hover:bg-blue-950 transition-colors">
+              <span class="font-extrabold text-lg text-amber-400 font-serif">प्र</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-lg tracking-tight text-slate-900">PRAGATI AI</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 uppercase tracking-wide">MoSPI Official</span>
+              </div>
+              <p class="text-[11px] text-slate-500 font-medium hidden sm:block">National Skill Intelligence Platform</p>
+            </div>
+          </a>
+
+          <!-- Navigation Links -->
+          <nav class="hidden md:flex items-center gap-1.5 text-sm font-medium">
+            <a href="#dashboard" class="flex items-center gap-1.5 px-3 py-2 rounded-md bg-blue-50 text-blue-800 font-semibold border border-blue-100">
+              <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+              Dashboard
+            </a>
+            <a href="#studio" class="flex items-center gap-1.5 px-3 py-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+              <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+              Ingestion Studio
+            </a>
+            <a href="#quiz" class="flex items-center gap-1.5 px-3 py-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+              <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+              Practice Arena
+            </a>
+            <a href="#courses" class="flex items-center gap-1.5 px-3 py-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"></path><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path></svg>
+              iGOT Courses
+            </a>
+          </nav>
+
+          <!-- Right Actions -->
+          <div class="flex items-center gap-3">
+            <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span>Groq LLM</span>
+            </div>
+            <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200">
+              <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-800 font-bold flex items-center justify-center text-xs border border-blue-200">JD</div>
+              <div class="hidden sm:block text-left">
+                <p class="text-xs font-bold text-slate-800 leading-tight">John Doe</p>
+                <p class="text-[10px] text-slate-500">Delhi Zone</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Layout with Side Panel -->
+    <div class="flex flex-1">
+
+      <!-- Side Panel (Context-Sensitive) -->
+      <aside class="w-72 bg-white border-r border-slate-200 overflow-y-auto hidden lg:block">
+        <div class="p-5 space-y-6">
+
+          <!-- Panel Header -->
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-900 font-display">Quick Actions</h2>
+            <button class="text-slate-400 hover:text-slate-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="space-y-2">
+            <a href="#studio" class="flex items-center gap-3 w-full px-4 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-semibold text-sm shadow-md hover:shadow-lg transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+              Upload New Document
+            </a>
+            <a href="#quiz" class="flex items-center gap-3 w-full px-4 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl font-semibold text-sm shadow-md hover:shadow-lg transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+              Start Practice Quiz
+            </a>
+            <a href="#courses" class="flex items-center gap-3 w-full px-4 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-xl font-semibold text-sm shadow-md hover:shadow-lg transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"></path><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path></svg>
+              Browse iGOT Courses
+            </a>
+          </div>
+
+          <!-- Filters Section -->
+          <div class="pt-4 border-t border-slate-200">
+            <h3 class="text-xs font-bold text-slate-900 mb-3 uppercase tracking-wider">Filters</h3>
+            <div class="space-y-3">
+              <div>
+                <label class="text-[10px] font-semibold text-slate-500 uppercase">Time Range</label>
+                <select class="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option>Last 7 days</option>
+                  <option>Last 30 days</option>
+                  <option>Last 3 months</option>
+                  <option>All time</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] font-semibold text-slate-500 uppercase">Domain</label>
+                <select class="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option>All Domains</option>
+                  <option>Core Statistics</option>
+                  <option>Field Operations</option>
+                  <option>Digital Literacy</option>
+                  <option>Governance</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] font-semibold text-slate-500 uppercase">Status</label>
+                <div class="mt-1 flex flex-wrap gap-2">
+                  <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-[10px] font-semibold cursor-pointer">All</span>
+                  <span class="px-2 py-1 bg-slate-100 text-slate-600 rounded text-[10px] font-semibold cursor-pointer hover:bg-slate-200">Completed</span>
+                  <span class="px-2 py-1 bg-slate-100 text-slate-600 rounded text-[10px] font-semibold cursor-pointer hover:bg-slate-200">In Progress</span>
+                  <span class="px-2 py-1 bg-slate-100 text-slate-600 rounded text-[10px] font-semibold cursor-pointer hover:bg-slate-200">Pending</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="pt-4 border-t border-slate-200">
+            <h3 class="text-xs font-bold text-slate-900 mb-3 uppercase tracking-wider">Your Stats</h3>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between p-2 bg-slate-50 rounded-lg">
+                <span class="text-[10px] font-semibold text-slate-500">Field Readiness</span>
+                <span class="text-xs font-bold text-emerald-600">87%</span>
+              </div>
+              <div class="flex items-center justify-between p-2 bg-slate-50 rounded-lg">
+                <span class="text-[10px] font-semibold text-slate-500">Quizzes Done</span>
+                <span class="text-xs font-bold text-blue-600">12</span>
+              </div>
+              <div class="flex items-center justify-between p-2 bg-slate-50 rounded-lg">
+                <span class="text-[10px] font-semibold text-slate-500">Avg Score</span>
+                <span class="text-xs font-bold text-amber-600">85%</span>
+              </div>
+              <div class="flex items-center justify-between p-2 bg-slate-50 rounded-lg">
+                <span class="text-[10px] font-semibold text-slate-500">Courses</span>
+                <span class="text-xs font-bold text-purple-600">4</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Documents -->
+          <div class="pt-4 border-t border-slate-200">
+            <h3 class="text-xs font-bold text-slate-900 mb-3 uppercase tracking-wider">Recent Documents</h3>
+            <div class="space-y-2">
+              <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer side-panel-item">
+                <div class="w-8 h-8 rounded bg-red-100 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-[11px] font-semibold text-slate-900 truncate">NSS 78th Round Manual</p>
+                  <p class="text-[9px] text-slate-500">47 pages • 2 hours ago</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer side-panel-item">
+                <div class="w-8 h-8 rounded bg-blue-100 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-[11px] font-semibold text-slate-900 truncate">Survey Manual v2.1</p>
+                  <p class="text-[9px] text-slate-500">32 pages • 5 hours ago</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer side-panel-item">
+                <div class="w-8 h-8 rounded bg-green-100 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-[11px] font-semibold text-slate-900 truncate">Field Guidelines 2024</p>
+                  <p class="text-[9px] text-slate-500">18 pages • 1 day ago</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 overflow-y-auto">
+        <div class="p-6 lg:p-8 space-y-6">
+
+          <!-- Page Header -->
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-900 font-display">Learner Dashboard</h1>
+              <p class="text-sm text-slate-500 mt-1">Welcome back, John. Here's your competency overview.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <a href="#results" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors">
+                <svg class="w-4 h-4 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                View Reports
+              </a>
+              <a href="#admin" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 shadow-sm transition-colors">
+                <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                Supervisor Console
+              </a>
+            </div>
+          </div>
+
+          <!-- Main Dashboard Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <!-- Radar Chart (Takes 2 columns) -->
+            <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-xs p-6">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                <div>
+                  <h2 class="text-base font-bold text-slate-900 flex items-center gap-2 font-display">
+                    <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    4-Domain FRAC Competency Radar
+                  </h2>
+                  <p class="text-xs text-slate-500">MoSPI Target Benchmark vs Your Verified Field Proficiency</p>
+                </div>
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded bg-blue-50 text-blue-800 border border-blue-200">Level 1-5</span>
+              </div>
+              <div class="h-[300px] w-full bg-gradient-to-br from-slate-50 to-blue-50 rounded-lg flex items-center justify-center">
+                <div class="text-center">
+                  <svg class="w-16 h-16 text-blue-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                  <p class="text-sm font-semibold text-slate-700">Interactive Radar Chart</p>
+                  <p class="text-xs text-slate-500">Recharts visualization</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="space-y-6">
+
+              <!-- Critical Gaps -->
+              <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5">
+                <div class="flex items-center gap-2 border-b border-slate-100 pb-3 mb-4">
+                  <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                  <h3 class="text-sm font-bold text-slate-900">Critical Skill Gaps</h3>
+                </div>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between p-3 bg-amber-50 rounded-lg border border-amber-200">
+                    <div>
+                      <p class="text-xs font-bold text-slate-900">Advanced Sampling</p>
+                      <p class="text-[10px] text-slate-500">Core Statistical Methods</p>
+                    </div>
+                    <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-1 rounded">-1.2</span>
+                  </div>
+                  <div class="flex items-center justify-between p-3 bg-amber-50 rounded-lg border border-amber-200">
+                    <div>
+                      <p class="text-xs font-bold text-slate-900">GIS Field Mapping</p>
+                      <p class="text-[10px] text-slate-500">Digital Field Operations</p>
+                    </div>
+                    <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-1 rounded">-0.8</span>
+                  </div>
+                </div>
+                <a href="#courses" class="block text-center text-xs font-semibold text-blue-600 hover:text-blue-800 mt-4">View Recommended Courses →</a>
+              </div>
+
+              <!-- Recent Activity -->
+              <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5">
+                <div class="flex items-center gap-2 border-b border-slate-100 pb-3 mb-4">
+                  <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                  <h3 class="text-sm font-bold text-slate-900">Recent Activity</h3>
+                </div>
+                <div class="space-y-3">
+                  <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div>
+                      <p class="text-xs font-semibold text-slate-900">Completed Quiz: NSS 78th Round</p>
+                      <p class="text-[10px] text-slate-500">Score: 85% • 2 hours ago</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <div>
+                      <p class="text-xs font-semibold text-slate-900">Uploaded: Survey Manual v2.1</p>
+                      <p class="text-[10px] text-slate-500">Processed 47 pages • 5 hours ago</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <div>
+                      <p class="text-xs font-semibold text-slate-900">Started: Practice Assessment</p>
+                      <p class="text-[10px] text-slate-500">Scenario-based MCQs • In Progress</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Upcoming Courses -->
+              <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5">
+                <div class="flex items-center gap-2 border-b border-slate-100 pb-3 mb-4">
+                  <svg class="w-4 h-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"></path><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path></svg>
+                  <h3 class="text-sm font-bold text-slate-900">Recommended Courses</h3>
+                </div>
+                <div class="space-y-3">
+                  <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <p class="text-[11px] font-semibold text-slate-900 truncate">Advanced Sampling Methods</p>
+                      <p class="text-[9px] text-slate-500">iGOT Karmayogi • 4 hours</p>
+                    </div>
+                    <span class="text-[9px] px-1.5 py-0.5 bg-amber-100 text-amber-700 rounded font-bold">Gap -1.2</span>
+                  </div>
+                  <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <p class="text-[11px] font-semibold text-slate-900 truncate">GIS Field Mapping</p>
+                      <p class="text-[9px] text-slate-500">NSSTA Training • 3 hours</p>
+                    </div>
+                    <span class="text-[9px] px-1.5 py-0.5 bg-amber-100 text-amber-700 rounded font-bold">Gap -0.8</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Layout Info Badge -->
+  <div class="fixed bottom-4 right-4 bg-emerald-600 text-white px-4 py-2 rounded-lg shadow-lg text-sm font-semibold">
+    Option C: Hybrid Layout
+  </div>
+</body>
+</html>

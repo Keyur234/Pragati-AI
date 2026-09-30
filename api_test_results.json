@@ -1,0 +1,110 @@
+[
+  {
+    "name": "System Root",
+    "method": "GET",
+    "path": "/",
+    "status": 200,
+    "elapsed_ms": 50,
+    "success": true,
+    "summary": "Returned 8 items/fields"
+  },
+  {
+    "name": "Health Check",
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "elapsed_ms": 14,
+    "success": true,
+    "summary": "Returned 2 items/fields"
+  },
+  {
+    "name": "LLM Gateway Status",
+    "method": "GET",
+    "path": "/api/llm/status",
+    "status": 200,
+    "elapsed_ms": 7001,
+    "success": true,
+    "summary": "Returned 5 items/fields"
+  },
+  {
+    "name": "Officer Sign In",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "elapsed_ms": 57,
+    "success": true,
+    "summary": "Returned 9 items/fields"
+  },
+  {
+    "name": "Officer Sign Up / Registration",
+    "method": "POST",
+    "path": "/api/auth/register",
+    "status": 200,
+    "elapsed_ms": 25,
+    "success": true,
+    "summary": "Returned 9 items/fields"
+  },
+  {
+    "name": "Competency 4-Domain Radar",
+    "method": "GET",
+    "path": "/api/auth/radar",
+    "status": 200,
+    "elapsed_ms": 7,
+    "success": true,
+    "summary": "Returned 5 items/fields"
+  },
+  {
+    "name": "iGOT Course Recommendations",
+    "method": "GET",
+    "path": "/api/recommendations/igot",
+    "status": 200,
+    "elapsed_ms": 43,
+    "success": true,
+    "summary": "Returned 16 items/fields"
+  },
+  {
+    "name": "Supervisor Division Heatmap",
+    "method": "GET",
+    "path": "/api/supervisor/readiness",
+    "status": 200,
+    "elapsed_ms": 26,
+    "success": true,
+    "summary": "Returned 5 items/fields"
+  },
+  {
+    "name": "Mandatory Assessment Dispatch",
+    "method": "POST",
+    "path": "/api/supervisor/dispatch",
+    "status": 200,
+    "elapsed_ms": 16,
+    "success": true,
+    "summary": "Returned 5 items/fields"
+  },
+  {
+    "name": "Grounded MCQ Generation (MoSPI Manual)",
+    "method": "POST",
+    "path": "/api/quiz/generate",
+    "status": 200,
+    "elapsed_ms": 2547,
+    "success": true,
+    "summary": "Returned 12 items/fields"
+  },
+  {
+    "name": "Custom Subject Notes MCQ Synthesis",
+    "method": "POST",
+    "path": "/api/quiz/generate-from-text",
+    "status": "ERR",
+    "elapsed_ms": 45009,
+    "success": false,
+    "error": "timed out"
+  },
+  {
+    "name": "Quiz Submission & Certificate Evaluation",
+    "method": "POST",
+    "path": "/api/quiz/submit",
+    "status": 200,
+    "elapsed_ms": 25,
+    "success": true,
+    "summary": "Returned 10 items/fields"
+  }
+]

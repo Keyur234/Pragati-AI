@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pragati AI - Liquid Glass Morphism</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #0a0a12; overflow-x: hidden; }
+    
+    .glass {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+      transform: translateY(-4px);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), 0 0 60px rgba(6, 182, 212, 0.1);
+    }
+    
+    .glass-nav {
+      background: rgba(10, 10, 18, 0.7);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .glass-sidebar {
+      background: rgba(10, 10, 18, 0.8);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .glow-cyan { box-shadow: 0 0 30px rgba(6, 182, 212, 0.3); }
+    .glow-blue { box-shadow: 0 0 30px rgba(59, 130, 246, 0.3); }
+    .glow-purple { box-shadow: 0 0 30px rgba(139, 92, 246, 0.3); }
+    
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(6, 182, 212, 0.4); }
+      50% { box-shadow: 0 0 40px rgba(6, 182, 212, 0.7); }
+    }
+    
+    .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    
+    .gradient-animate {
+      background-size: 200% 200%;
+      animation: gradient-shift 3s ease infinite;
+    }
+    
+    .sidebar-item {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .sidebar-item:hover {
+      background: rgba(6, 182, 212, 0.1);
+      border-left-color: #06b6d4;
+    }
+    
+    .sidebar-item.active {
+      background: linear-gradient(90deg, rgba(6, 182, 212, 0.2) 0%, rgba(6, 182, 212, 0.05) 100%);
+      border-left-color: #06b6d4;
+    }
+    
+    .stat-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+    
+    .chart-bar {
+      transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+    }
+    
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a12; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #06b6d4, #3b82f6); border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen">
+  
+  <!-- Background Orbs -->
+  <div class="orb w-96 h-96 bg-cyan-500 top-1/4 -left-48 animate-pulse"></div>
+  <div class="orb w-96 h-96 bg-blue-500 top-1/2 -right-48 animate-pulse" style="animation-delay: 1s;"></div>
+  <div class="orb w-96 h-96 bg-purple-500 bottom-1/4 left-1/4 animate-pulse" style="animation-delay: 2s;"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-cyan-500/30 group-hover:shadow-cyan-500/50 transition-all duration-300">
+            प्र
+          </div>
+          <span class="text-xl font-extrabold text-white">PRAGATI AI</span>
+        </a>
+        
+        <div class="hidden md:flex items-center gap-6">
+          <a href="#dashboard" class="text-sm text-cyan-400 font-medium">Dashboard</a>
+          <a href="#analytics" class="text-sm text-slate-400 hover:text-white transition-colors">Analytics</a>
+          <a href="#reports" class="text-sm text-slate-400 hover:text-white transition-colors">Reports</a>
+          <a href="#settings" class="text-sm text-slate-400 hover:text-white transition-colors">Settings</a>
+        </div>
+        
+        <div class="flex items-center gap-4">
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-500/30">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span class="text-xs text-emerald-400 font-semibold">System Online</span>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-white font-bold text-sm cursor-pointer hover:shadow-lg hover:shadow-cyan-500/30 transition-all">JD</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Layout -->
+  <div class="flex pt-16">
+    
+    <!-- Sidebar -->
+    <aside class="fixed left-0 top-16 bottom-0 w-64 glass-sidebar overflow-y-auto hidden lg:block">
+      <div class="p-5 space-y-6">
+        <!-- User Profile -->
+        <div class="glass rounded-xl p-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-cyan-500/30">JD</div>
+            <div>
+              <p class="text-white font-semibold">John Doe</p>
+              <p className="text-xs text-slate-400">Field Investigator</p>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center gap-2">
+            <div class="flex-1 h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full" style="width: 87%"></div>
+            </div>
+            <span class="text-xs text-cyan-400 font-bold">87%</span>
+          </div>
+          <p className="text-[10px] text-slate-500 mt-2">Field Readiness Score</p>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="space-y-1">
+          <a href="#dashboard" class="sidebar-item active flex items-center gap-3 px-4 py-3 rounded-xl border-l-2 border-transparent text-sm font-medium text-white">
+            <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+            Dashboard
+          </a>
+          <a href="#studio" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl border-l-2 border-transparent text-sm font-medium text-slate-400 hover:text-white">
+            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            Ingestion Studio
+          </a>
+          <a href="#quiz" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl border-l-2 border-transparent text-sm font-medium text-slate-400 hover:text-white">
+            <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            Practice Arena
+            <span class="ml-auto text-[10px] px-2 py-0.5 bg-cyan-500/20 text-cyan-400 rounded-full font-bold">3</span>
+          </a>
+          <a href="#courses" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl border-l-2 border-transparent text-sm font-medium text-slate-400 hover:text-white">
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"></path><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path></svg>
+            iGOT Courses
+          </a>
+          <a href="#results" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl border-l-2 border-transparent text-sm font-medium text-slate-400 hover:text-white">
+            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+            Results
+          </a>
+        </nav>
+
+        <!-- Quick Stats -->
+        <div class="space-y-3">
+          <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider px-4">Quick Stats</p>
+          <div class="grid grid-cols-2 gap-2 px-4">
+            <div class="glass rounded-lg p-3 text-center">
+              <p class="text-xl font-bold text-white font-display">12</p>
+              <p className="text-[9px] text-slate-400">Quizzes</p>
+            </div>
+            <div class="glass rounded-lg p-3 text-center">
+              <p class="text-xl font-bold text-white font-display">85%</p>
+              <p className="text-[9px] text-slate-400">Avg Score</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 lg:ml-64 min-h-screen p-6 lg:p-8">
+      
+      <!-- Page Header -->
+      <div class="mb-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h1 class="text-3xl font-extrabold text-white font-display">Learner Dashboard</h1>
+            <p class="text-slate-400 mt-1">Welcome back, John. Here's your competency overview.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button class="px-4 py-2.5 glass rounded-xl text-sm font-semibold text-white hover:bg-white/10 transition-all">
+              <span class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                Upload Document
+              </span>
+            </button>
+            <button class="px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold rounded-xl shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50 transition-all hover:scale-105">
+              <span class="flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                Start Assessment
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="stat-card glass-card rounded-2xl p-5 glow-cyan">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center shadow-lg shadow-cyan-500/30">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+            </div>
+            <span class="text-xs text-emerald-400 font-semibold flex items-center gap-1">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+              +5%
+            </span>
+          </div>
+          <p class="text-3xl font-bold text-white font-display">87%</p>
+          <p className="text-xs text-slate-400 mt-1">Field Readiness</p>
+          <div class="mt-3 h-1 bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full gradient-animate" style="width: 87%"></div>
+          </div>
+        </div>
+
+        <div class="stat-card glass-card rounded-2xl p-5 glow-purple">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/30">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+            </div>
+            <span class="text-xs text-cyan-400 font-semibold">3 this week</span>
+          </div>
+          <p class="text-3xl font-bold text-white font-display">12</p>
+          <p className="text-xs text-slate-400 mt-1">Quizzes Completed</p>
+          <div class="mt-3 flex gap-1">
+            <div class="flex-1 h-1 bg-cyan-500 rounded-full"></div>
+            <div class="flex-1 h-1 bg-cyan-500 rounded-full"></div>
+            <div class="flex-1 h-1 bg-cyan-500 rounded-full"></div>
+            <div class="flex-1 h-1 bg-cyan-500 rounded-full"></div>
+            <div class="flex-1 h-1 bg-slate-700 rounded-full"></div>
+          </div>
+        </div>
+
+        <div class="stat-card glass-card rounded-2xl p-5" style="box-shadow: 0 0 30px rgba(245, 158, 11, 0.3);">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/30">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
+            </div>
+            <span class="text-xs text-amber-400 font-semibold">Top 15%</span>
+          </div>
+          <p class="text-3xl font-bold text-white font-display">85%</p>
+          <p className="text-xs text-slate-400 mt-1">Average Score</p>
+          <div class="mt-3 flex items-center gap-2">
+            <div class="flex -space-x-2">
+              <div class="w-6 h-6 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 border-2 border-slate-900"></div>
+              <div class="w-6 h-6 rounded-full bg-gradient-to-br from-purple-400 to-pink-500 border-2 border-slate-900"></div>
+              <div class="w-6 h-6 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 border-2 border-slate-900"></div>
+            </div>
+            <span class="text-[10px] text-slate-500">of officers</span>
+          </div>
+        </div>
+
+        <div class="stat-card glass-card rounded-2xl p-5" style="box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-500/30">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"></path><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path></svg>
+            </div>
+            <span class="text-xs text-emerald-400 font-semibold">2 in progress</span>
+          </div>
+          <p class="text-3xl font-bold text-white font-display">4</p>
+          <p className="text-xs text-slate-400 mt-1">Courses Enrolled</p>
+          <div class="mt-3 flex gap-2">
+            <div class="px-2 py-1 bg-emerald-500/20 rounded text-[9px] text-emerald-400 font-semibold">Active</div>
+            <div class="px-2 py-1 bg-amber-500/20 rounded text-[9px] text-amber-400 font-semibold">Pending</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Dashboard Grid -->
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        
+        <!-- Radar Chart -->
+        <div class="xl:col-span-2 glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 class="text-lg font-bold text-white flex items-center gap-2 font-display">
+                <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                4-Domain FRAC Competency Radar
+              </h2>
+              <p class="text-xs text-slate-400 mt-1">MoSPI Target Benchmark vs Your Verified Field Proficiency</p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">Level 1-5</span>
+          </div>
+          <div class="h-[350px] w-full bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-xl flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-purple-500/5"></div>
+            <div class="relative z-10 text-center">
+              <div class="w-64 h-64 mx-auto relative">
+                <svg viewBox="0 0 200 200" class="w-full h-full">
+                  <!-- Radar Grid -->
+                  <polygon points="100,10 190,60 190,140 100,190 10,140 10,60" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                  <polygon points="100,30 170,65 170,135 100,170 30,135 30,65" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                  <polygon points="100,50 150,75 150,125 100,150 50,125 50,75" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                  <polygon points="100,70 130,85 130,115 100,130 70,115 70,85" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                  <!-- Data Polygon -->
+                  <polygon points="100,25 175,70 165,145 100,175 35,145 25,70" fill="rgba(6, 182, 212, 0.2)" stroke="#06b6d4" stroke-width="2"/>
+                  <!-- Data Points -->
+                  <circle cx="100" cy="25" r="5" fill="#06b6d4"/>
+                  <circle cx="175" cy="70" r="5" fill="#06b6d4"/>
+                  <circle cx="165" cy="145" r="5" fill="#06b6d4"/>
+                  <circle cx="100" cy="175" r="5" fill="#06b6d4"/>
+                  <circle cx="35" cy="145" r="5" fill="#06b6d4"/>
+                  <circle cx="25" cy="70" r="5" fill="#06b6d4"/>
+                  <!-- Labels -->
+                  <text x="100" y="5" text-anchor="middle" fill="white" font-size="10" font-weight="600">Core Stats</text>
+                  <text x="195" y="65" text-anchor="start" fill="white" font-size="10" font-weight="600">Field Ops</text>
+                  <text x="195" y="150" text-anchor="start" fill="white" font-size="10" font-weight="600">Digital</text>
+                  <text x="100" y="195" text-anchor="middle" fill="white" font-size="10" font-weight="600">Governance</text>
+                  <text x="5" y="150" text-anchor="end" fill="white" font-size="10" font-weight="600">Planning</text>
+                  <text x="5" y="65" text-anchor="end" fill="white" font-size="10" font-weight="600">Analysis</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="space-y-6">
+          
+          <!-- Critical Gaps -->
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center gap-2 mb-4">
+              <div class="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center">
+                <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+              </div>
+              <h3 class="text-sm font-bold text-white">Critical Skill Gaps</h3>
+            </div>
+            <div class="space-y-3">
+              <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 hover:border-amber-500/40 transition-colors cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-white">Advanced Sampling</p>
+                    <p className="text-[10px] text-slate-400">Core Statistical Methods</p>
+                  </div>
+                  <span class="text-xs font-bold text-amber-400 bg-amber-500/20 px-2 py-1 rounded-lg">-1.2</span>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 hover:border-amber-500/40 transition-colors cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-white">GIS Field Mapping</p>
+                    <p className="text-[10px] text-slate-400">Digital Field Operations</p>
+                  </div>
+                  <span class="text-xs font-bold text-amber-400 bg-amber-500/20 px-2 py-1 rounded-lg">-0.8</span>
+                </div>
+              </div>
+            </div>
+            <button class="w-full mt-4 py-2.5 glass rounded-xl text-xs font-semibold text-cyan-400 hover:bg-cyan-500/10 transition-all">
+              View Recommended Courses →
+            </button>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center gap-2 mb-4">
+              <div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              </div>
+              <h3 class="text-sm font-bold text-white">Recent Activity</h3>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-start gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
+                <div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-white">Completed Quiz: NSS 78th Round</p>
+                  <p className="text-[10px] text-slate-400">Score: 85% • 2 hours ago</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
+                <div class="w-8 h-8 rounded-full bg-cyan-500/20 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-white">Uploaded: Survey Manual v2.1</p>
+                  <p className="text-[10px] text-slate-400">Processed 47 pages • 5 hours ago</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
+                <div class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-white">Started: Practice Assessment</p>
+                  <p className="text-[10px] text-slate-400">Scenario-based MCQs • In Progress</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="glass-card rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-white mb-4">Quick Actions</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <button class="p-4 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/30 hover:border-cyan-500/50 transition-all text-center group">
+                <svg class="w-6 h-6 text-cyan-400 mx-auto mb-2 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                <span class="text-xs font-semibold text-white">Upload</span>
+              </button>
+              <button class="p-4 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/30 hover:border-purple-500/50 transition-all text-center group">
+                <svg class="w-6 h-6 text-purple-400 mx-auto mb-2 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                <span class="text-xs font-semibold text-white">Quiz</span>
+              </button>
+              <button class="p-4 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 border border-emerald-500/30 hover:border-emerald-500/50 transition-all text-center group">
+                <svg class="w-6 h-6 text-emerald-400 mx-auto mb-2 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"></path><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path></svg>
+                <span class="text-xs font-semibold text-white">Courses</span>
+              </button>
+              <button class="p-4 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/30 hover:border-amber-500/50 transition-all text-center group">
+                <svg class="w-6 h-6 text-amber-400 mx-auto mb-2 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                <span class="text-xs font-semibold text-white">Reports</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Layout Badge -->
+  <div class="fixed bottom-4 right-4 px-4 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 text-sm font-semibold backdrop-blur-lg">
+    Option A: Liquid Glass Morphism
+  </div>
+
+</body>
+</html>

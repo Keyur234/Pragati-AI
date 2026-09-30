@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pragati AI - Layout Pattern Options</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .mockup-container { min-height: 400px; }
+  </style>
+</head>
+<body class="bg-slate-100 p-8">
+  <div class="max-w-7xl mx-auto">
+    <h1 class="text-3xl font-bold text-slate-900 mb-2">Pragati AI - Layout Pattern Options</h1>
+    <p class="text-slate-600 mb-8">Select a layout pattern for your government AI platform</p>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+      <!-- Option A: Current Top Navbar -->
+      <div class="bg-white rounded-xl border-2 border-blue-500 shadow-lg overflow-hidden">
+        <div class="bg-blue-500 text-white px-4 py-3 flex items-center justify-between">
+          <h2 class="font-bold">Option A: Current Top Navbar</h2>
+          <span class="bg-white text-blue-500 text-xs font-bold px-2 py-1 rounded">RECOMMENDED</span>
+        </div>
+        <div class="p-4">
+          <div class="bg-slate-50 rounded-lg border border-slate-200 overflow-hidden mockup-container">
+            <!-- Gov Tricolor Bar -->
+            <div class="h-1 bg-gradient-to-r from-orange-400 via-white to-green-500"></div>
+            <!-- Navbar -->
+            <div class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-slate-900 rounded flex items-center justify-center text-amber-400 font-bold text-sm">प्र</div>
+                <span class="font-bold text-slate-900 text-sm">PRAGATI AI</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs">
+                <span class="text-slate-600 hover:text-slate-900">Dashboard</span>
+                <span class="text-slate-600 hover:text-slate-900">Studio</span>
+                <span class="text-slate-600 hover:text-slate-900">Quiz</span>
+                <span class="text-slate-600 hover:text-slate-900">Courses</span>
+              </div>
+              <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-800 text-xs font-bold">JD</div>
+            </div>
+            <!-- Content -->
+            <div class="p-4 space-y-3">
+              <div class="h-4 bg-slate-200 rounded w-1/3"></div>
+              <div class="h-3 bg-slate-200 rounded w-2/3"></div>
+              <div class="grid grid-cols-3 gap-2 mt-4">
+                <div class="h-16 bg-blue-100 rounded"></div>
+                <div class="h-16 bg-green-100 rounded"></div>
+                <div class="h-16 bg-amber-100 rounded"></div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 text-sm text-slate-600">
+            <p class="font-semibold text-slate-900">Pros:</p>
+            <ul class="list-disc list-inside text-xs space-y-1">
+              <li>Official government appearance</li>
+              <li>Mobile-friendly responsive design</li>
+              <li>Familiar navigation pattern</li>
+            </ul>
+            <p class="font-semibold text-slate-900 mt-2">Cons:</p>
+            <ul class="list-disc list-inside text-xs space-y-1">
+              <li>Limited navigation space</li>
+              <li>Less scalable for many pages</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Option B: Sidebar Navigation -->
+      <div class="bg-white rounded-xl border-2 border-slate-200 shadow-lg overflow-hidden hover:border-indigo-400 transition-colors">
+        <div class="bg-slate-700 text-white px-4 py-3">
+          <h2 class="font-bold">Option B: Collapsible Sidebar</h2>
+        </div>
+        <div class="p-4">
+          <div class="bg-slate-50 rounded-lg border border-slate-200 overflow-hidden mockup-container flex">
+            <!-- Sidebar -->
+            <div class="w-48 bg-slate-900 text-white p-3 space-y-4">
+              <div class="flex items-center gap-2 pb-3 border-b border-slate-700">
+                <div class="w-8 h-8 bg-amber-500 rounded flex items-center justify-center text-slate-900 font-bold text-sm">प्र</div>
+                <span class="font-bold text-xs">PRAGATI AI</span>
+              </div>
+              <nav class="space-y-2 text-xs">
+                <div class="flex items-center gap-2 px-2 py-2 bg-blue-600 rounded text-white">
+                  <span>📊</span> Dashboard
+                </div>
+                <div class="flex items-center gap-2 px-2 py-2 text-slate-300 hover:bg-slate-800 rounded">
+                  <span>📚</span> Studio
+                </div>
+                <div class="flex items-center gap-2 px-2 py-2 text-slate-300 hover:bg-slate-800 rounded">
+                  <span>🎯</span> Quiz Arena
+                </div>
+                <div class="flex items-center gap-2 px-2 py-2 text-slate-300 hover:bg-slate-800 rounded">
+                  <span>🎓</span> Courses
+                </div>
+                <div class="flex items-center gap-2 px-2 py-2 text-slate-300 hover:bg-slate-800 rounded">
+                  <span>⚙️</span> Admin
+                </div>
+              </nav>
+              <div class="pt-3 border-t border-slate-700">
+                <div class="flex items-center gap-2 text-xs">
+                  <div class="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center text-white text-[10px] font-bold">JD</div>
+                  <span class="text-slate-300">John Doe</span>
+                </div>
+              </div>
+            </div>
+            <!-- Content -->
+            <div class="flex-1 p-4 space-y-3">
+              <div class="h-4 bg-slate-200 rounded w-1/3"></div>
+              <div class="h-3 bg-slate-200 rounded w-2/3"></div>
+              <div class="grid grid-cols-2 gap-2 mt-4">
+                <div class="h-20 bg-blue-100 rounded"></div>
+                <div class="h-20 bg-green-100 rounded"></div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 text-sm text-slate-600">
+            <p class="font-semibold text-slate-900">Pros:</p>
+            <ul class="list-disc list-inside text-xs space-y-1">
+              <li>Scalable navigation</li>
+              <li>Perfect for dashboards</li>
+              <li>Role-based menu items</li>
+            </ul>
+            <p class="font-semibold text-slate-900 mt-2">Cons:</p>
+            <ul class="list-disc list-inside text-xs space-y-1">
+              <li>Requires more horizontal space</li>
+              <li>Less mobile-friendly</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Option C: Hybrid Top + Side Panel -->
+      <div class="bg-white rounded-xl border-2 border-slate-200 shadow-lg overflow-hidden hover:border-emerald-400 transition-colors">
+        <div class="bg-emerald-600 text-white px-4 py-3">
+          <h2 class="font-bold">Option C: Hybrid Top + Side Panel</h2>
+        </div>
+        <div class="p-4">
+          <div class="bg-slate-50 rounded-lg border border-slate-200 overflow-hidden mockup-container">
+            <!-- Top Navbar -->
+            <div class="bg-white border-b border-slate-200 px-4 py-2 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-slate-900 rounded flex items-center justify-center text-amber-400 font-bold text-[10px]">प्र</div>
+                <span class="font-bold text-slate-900 text-xs">PRAGATI AI</span>
+              </div>
+              <div class="flex items-center gap-2 text-[10px]">
+                <span class="text-slate-600">Dashboard</span>
+                <span class="text-slate-600">Studio</span>
+                <span class="text-slate-600">Quiz</span>
+              </div>
+            </div>
+            <!-- Content with Side Panel -->
+            <div class="flex">
+              <!-- Side Panel -->
+              <div class="w-32 bg-white border-r border-slate-200 p-3 space-y-3">
+                <div class="text-[10px] font-semibold text-slate-500 uppercase">Filters</div>
+                <div class="h-3 bg-slate-200 rounded w-full"></div>
+                <div class="h-3 bg-slate-200 rounded w-3/4"></div>
+                <div class="text-[10px] font-semibold text-slate-500 uppercase mt-4">Quick Actions</div>
+                <div class="h-6 bg-blue-500 rounded text-white text-[8px] flex items-center justify-center">Upload</div>
+                <div class="h-6 bg-green-500 rounded text-white text-[8px] flex items-center justify-center">Generate</div>
+              </div>
+              <!-- Main Content -->
+              <div class="flex-1 p-3 space-y-2">
+                <div class="h-3 bg-slate-200 rounded w-1/3"></div>
+                <div class="h-2 bg-slate-200 rounded w-2/3"></div>
+                <div class="grid grid-cols-2 gap-2 mt-3">
+                  <div class="h-12 bg-blue-100 rounded"></div>
+                  <div class="h-12 bg-green-100 rounded"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 text-sm text-slate-600">
+            <p class="font-semibold text-slate-900">Pros:</p>
+            <ul class="list-disc list-inside text-xs space-y-1">
+              <li>Best of both worlds</li>
+              <li>Context-specific panels</li>
+              <li>Flexible layout</li>
+            </ul>
+            <p class="font-semibold text-slate-900 mt-2">Cons:</p>
+            <ul class="list-disc list-inside text-xs space-y-1">
+              <li>More complex implementation</li>
+              <li>Can feel cluttered</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Option D: Command Palette -->
+      <div class="bg-white rounded-xl border-2 border-slate-200 shadow-lg overflow-hidden hover:border-purple-400 transition-colors">
+        <div class="bg-purple-600 text-white px-4 py-3">
+          <h2 class="font-bold">Option D: Command Palette (Cmd+K)</h2>
+        </div>
+        <div class="p-4">
+          <div class="bg-slate-50 rounded-lg border border-slate-200 overflow-hidden mockup-container relative">
+            <!-- Navbar -->
+            <div class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-slate-900 rounded flex items-center justify-center text-amber-400 font-bold text-sm">प्र</div>
+                <span class="font-bold text-slate-900 text-sm">PRAGATI AI</span>
+              </div>
+              <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+                <span class="text-slate-400 text-sm">🔍</span>
+                <span class="text-slate-500 text-xs">Search... (⌘K)</span>
+              </div>
+            </div>
+            <!-- Content -->
+            <div class="p-4 space-y-3">
+              <div class="h-4 bg-slate-200 rounded w-1/3"></div>
+              <div class="h-3 bg-slate-200 rounded w-2/3"></div>
+            </div>
+            <!-- Command Palette Overlay -->
+            <div class="absolute inset-0 bg-black/50 flex items-start justify-center pt-16">
+              <div class="bg-white rounded-xl shadow-2xl w-80 overflow-hidden">
+                <div class="p-3 border-b border-slate-200 flex items-center gap-2">
+                  <span class="text-slate-400">🔍</span>
+                  <input type="text" placeholder="Type a command..." class="flex-1 text-sm outline-none" value="Dashboard">
+                </div>
+                <div class="p-2 space-y-1">
+                  <div class="flex items-center gap-2 px-3 py-2 bg-blue-50 rounded text-sm text-blue-800">
+                    <span>📊</span> Go to Dashboard
+                  </div>
+                  <div class="flex items-center gap-2 px-3 py-2 hover:bg-slate-50 rounded text-sm text-slate-700">
+                    <span>📚</span> Open Ingestion Studio
+                  </div>
+                  <div class="flex items-center gap-2 px-3 py-2 hover:bg-slate-50 rounded text-sm text-slate-700">
+                    <span>🎯</span> Start Quiz Arena
+                  </div>
+                  <div class="flex items-center gap-2 px-3 py-2 hover:bg-slate-50 rounded text-sm text-slate-700">
+                    <span>🎓</span> Browse iGOT Courses
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 text-sm text-slate-600">
+            <p class="font-semibold text-slate-900">Pros:</p>
+            <ul class="list-disc list-inside text-xs space-y-1">
+              <li>Modern & fast</li>
+              <li>Keyboard-friendly</li>
+              <li>Minimal UI clutter</li>
+            </ul>
+            <p class="font-semibold text-slate-900 mt-2">Cons:</p>
+            <ul class="list-disc list-inside text-xs space-y-1">
+              <li>Less discoverable</li>
+              <li>Not ideal for non-tech users</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Recommendation Section -->
+    <div class="mt-8 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl p-6 text-white">
+      <h2 class="text-xl font-bold mb-2">🏆 Recommended: Option B - Collapsible Sidebar</h2>
+      <p class="text-blue-100 text-sm mb-4">
+        For a government platform like Pragati AI, the sidebar layout provides the best balance of professionalism, scalability, and usability for data-heavy dashboards.
+      </p>
+      <div class="flex gap-3">
+        <button class="bg-white text-blue-600 px-4 py-2 rounded-lg font-semibold text-sm hover:bg-blue-50 transition-colors">
+          Implement Option B
+        </button>
+        <button class="bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold text-sm hover:bg-blue-400 transition-colors border border-blue-400">
+          View All Options
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-8 text-center text-slate-500 text-xs">
+      <p>Pragati AI - Smart India Hackathon 2026 | Problem Statement SIH26101</p>
+    </div>
+  </div>
+</body>
+</html>

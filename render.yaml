@@ -1,0 +1,39 @@
+services:
+  # Backend API
+  - type: web
+    name: pragati-ai-backend
+    runtime: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pragati-ai-db
+          property: connectionString
+
+  # Frontend Web App
+  - type: web
+    name: pragati-ai-frontend
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_BACKEND_URL
+        fromService:
+          type: web
+          name: pragati-ai-backend
+          property: host
+
+databases:
+  - name: pragati-ai-db
+    databaseName: pragati_ai
+    user: postgres
+    plan: free
