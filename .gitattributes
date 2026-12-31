@@ -1,0 +1,8 @@
+# Exclude generated HTML previews, reports, and static UI mockups from GitHub language stats
+preview_standalone.html linguist-generated=true
+preview_all_pages.html linguist-generated=true
+ui_concepts_preview.html linguist-generated=true
+Vulnerability_Assessment_Report.html linguist-generated=true
+layout_mockups.html linguist-generated=true
+layouts/*.html linguist-generated=true
+layouts/**/*.html linguist-generated=true
