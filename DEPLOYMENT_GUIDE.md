@@ -22,7 +22,7 @@ This guide provides three proven, hassle-free ways to host **PRAGATI AI** depend
    - **Start Command**: `uvicorn main:app --host 0.0.0.0 --port $PORT`
 6. Under **Environment Variables**, add:
    - `GROQ_API_KEY`: `your_groq_api_key_here`
-   - `SECRET_KEY`: `mospi_pragati_ai_secret_key_sih26101_2026`
+   - `SECRET_KEY`: `<generate-a-strong-random-secret>` *(e.g., `python -c "import secrets; print(secrets.token_urlsafe(32))"`)*
    - `DATABASE_URL`: *(Optional)* If you don't provide a PostgreSQL URL, the backend automatically uses an embedded SQLite database (`pragati_ai.db`) with zero setup!
 7. Click **Create Web Service**.
 8. Render will provide your live API URL:
@@ -81,8 +81,9 @@ If you have a Linux server (AWS EC2, DigitalOcean Droplet, Linode, or Hetzner):
    cd pragati-ai
    ```
 
-2. Run Docker Compose:
+2. Copy `.env.example` to `.env` and fill in `POSTGRES_PASSWORD`, `SECRET_KEY`, and `GROQ_API_KEY`, then run Docker Compose:
    ```bash
+   cp .env.example .env
    docker compose up -d --build
    ```
 

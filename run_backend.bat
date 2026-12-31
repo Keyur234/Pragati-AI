@@ -7,7 +7,7 @@ echo   Mission Karmayogi - SIH26101
 echo =====================================================================
 echo.
 
-cd /d "d:\SIH26101 Pragati AI\Pragati AI\backend"
+cd /d "%~dp0backend"
 
 echo Checking Python environment:
 python --version

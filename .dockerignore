@@ -5,6 +5,15 @@ dist
 .vscode
 .env
 *.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets
+credentials*.json
+service-account*.json
 *.log
 __pycache__
 *.pyc

@@ -7,18 +7,29 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies & Build Outputs
 node_modules
 dist
 dist-ssr
 *.local
+*.tsbuildinfo
 
-# Environment variables & secrets
+# Environment variables, secrets & keys
 .env
 *.env
 .env.*
+.envrc
 !.env.example
 !*.env.example
 !**/.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+credentials*.json
+service-account*.json
 
 # Python
 __pycache__/
@@ -30,18 +41,25 @@ env/
 venv/
 ENV/
 .venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage/
 
 # SQLite & local databases
 *.db
 *.sqlite3
 
-# Editor directories and files
+# Editor & OS files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+*.tmp
+*.bak
